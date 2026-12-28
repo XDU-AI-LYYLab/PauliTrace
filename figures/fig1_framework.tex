@@ -1,0 +1,353 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.95]{helvet}
+\usepackage{newtxsf}
+\renewcommand{\familydefault}{\sfdefault}
+
+\usetikzlibrary{positioning,arrows.meta,calc,decorations.pathreplacing,decorations.pathmorphing}
+
+% Exact palette sampled from approved reference figure
+\definecolor{ink}{HTML}{182230}
+\definecolor{subink}{HTML}{4A586B}
+\definecolor{navy}{HTML}{1D3B5F}
+\definecolor{tealc}{HTML}{257D84}
+\definecolor{steelc}{HTML}{577DA2}
+\definecolor{steelsoft}{HTML}{7B9AB8}
+\definecolor{amberc}{HTML}{EAA353}
+\definecolor{amberdark}{HTML}{B97324}
+\definecolor{brickc}{HTML}{B5363E}
+\definecolor{idlebg}{HTML}{FCE6EE}
+\definecolor{idlestroke}{HTML}{E39AB1}
+\definecolor{nodetint}{HTML}{D8E1EC}
+\definecolor{mutedfill}{HTML}{F0F4F8}
+\definecolor{mutedborder}{HTML}{A9B5C4}
+\definecolor{mutedtext}{HTML}{8896A8}
+\definecolor{divgray}{HTML}{CBD5E1}
+\definecolor{bargray}{HTML}{C6D1DE}
+
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  font=\sffamily,
+  % Sized for 1:1 print scale at \textwidth (~16.8 cm) — zero shrinking!
+  ptitle/.style={font=\fontsize{9.6}{11.0}\selectfont\bfseries, text=ink, align=center},
+  psub/.style={font=\fontsize{7.8}{9.0}\selectfont, text=subink, align=center},
+  qnode/.style={circle, draw=navy, line width=0.9pt, fill=nodetint, minimum size=16.5pt, inner sep=0pt, font=\fontsize{7.8}{8.4}\selectfont, text=ink},
+  gate2sx/.style={rectangle, rounded corners=2.4pt, fill=tealc, draw=tealc!75!black, line width=0.55pt, minimum width=0.72cm, minimum height=0.40cm, inner sep=0pt, font=\fontsize{7.4}{8.0}\selectfont, text=white},
+  gatecz/.style={rectangle, rounded corners=2.8pt, fill=navy, draw=navy!80!black, line width=0.55pt, inner sep=0pt},
+  gateczred/.style={rectangle, rounded corners=2.8pt, fill=brickc, draw=brickc!75!black, line width=0.55pt, inner sep=0pt},
+  gaterz/.style={rectangle, rounded corners=3.0pt, fill=amberc, draw=amberdark, line width=0.75pt, minimum width=1.08cm, minimum height=0.44cm, inner sep=0pt, font=\fontsize{8.0}{8.6}\selectfont, text=ink},
+  gaterzdead/.style={rectangle, rounded corners=2.8pt, fill=mutedfill, draw=mutedborder, line width=0.7pt, minimum width=0.60cm, minimum height=0.40cm, inner sep=0pt, font=\fontsize{7.6}{8.2}\selectfont, text=mutedtext},
+  hterm/.style={rectangle, rounded corners=1.6pt, fill=white, draw=navy!80, line width=0.7pt, minimum width=0.74cm, minimum height=0.35cm, inner sep=0pt, font=\fontsize{7.4}{7.8}\selectfont, text=ink},
+  flowarr/.style={->, >={Stealth[length=5.4pt,width=4.0pt]}, line width=1.05pt, draw=ink!78},
+]
+
+% 2x2 Canvas at true 1:1 print scale: 16.85 cm x 10.95 cm
+\path[use as bounding box] (0.00, 0.05) rectangle (16.85, 10.95);
+
+% =========================================================================
+% SUBTLE DASHED 2x2 PANEL DIVIDERS
+% =========================================================================
+% Top vertical divider (a | b) at x = 8.15 (broken cleanly around a->b arrow)
+\draw[dashed, divgray, line width=0.75pt] (8.15, 5.55) -- (8.15, 6.86);
+\draw[dashed, divgray, line width=0.75pt] (8.15, 7.78) -- (8.15, 10.80);
+% Bottom vertical divider (c | d) at x = 9.05 (broken cleanly around c->d arrow)
+\draw[dashed, divgray, line width=0.75pt] (9.05, 0.18) -- (9.05, 2.02);
+\draw[dashed, divgray, line width=0.75pt] (9.05, 2.66) -- (9.05, 4.90);
+% Horizontal divider between top row and bottom row at y = 5.26
+\draw[dashed, divgray, line width=0.75pt] (0.15, 5.26) -- (16.70, 5.26);
+
+% =========================================================================
+% PANEL (a): Calibrated Circuit & Target H   (Top-Left: x = 0..7.8, y = 5.5..10.9)
+% =========================================================================
+\node[ptitle] at (3.85, 10.58) {(a) Calibrated Circuit \& Target $H$};
+\node[psub]   at (3.85, 10.10) {Hardware noise ($T_1,\,T_2,\,\varepsilon_g,\,p_{\mathrm{ro}}$)};
+
+% 4-qubit coupling chain (centered generously above circuit)
+\node[qnode] (qa0) at (1.50, 9.38) {$q_0$};
+\node[qnode] (qa1) at (2.88, 9.38) {$q_1$};
+\node[qnode] (qa2) at (4.72, 9.38) {$q_2$};
+\node[qnode] (qa3) at (6.10, 9.38) {$q_3$};
+
+\draw[navy, line width=1.1pt] (qa0) -- (qa1);
+\draw[navy, line width=1.1pt] (qa2) -- (qa3);
+\draw[brickc, line width=1.2pt, decorate, decoration={zigzag, amplitude=3.4pt, segment length=5.0pt, pre length=5pt, post length=5pt}] (qa1) -- (qa2);
+\node[font=\fontsize{7.2}{8.0}\selectfont, text=brickc] at (3.80, 8.94) {noisy coupler};
+
+% 4-qubit ALAP circuit (y = 6.14 .. 7.94)
+\def\yaZero{7.94}
+\def\yaOne{7.34}
+\def\yaTwo{6.74}
+\def\yaThree{6.14}
+\def\xaLeft{1.15}
+\def\xaRight{6.85}
+
+% Vertical dashed time boundaries
+\draw[dashed, mutedborder, line width=0.8pt] (\xaLeft, 5.66) -- (\xaLeft, 8.48);
+\draw[dashed, mutedborder, line width=0.8pt] (\xaRight, 5.66) -- (\xaRight, 8.48);
+\node[font=\fontsize{7.8}{8.4}\selectfont, text=ink] at (\xaLeft, 8.70) {$t = 0$};
+\node[font=\fontsize{7.8}{8.4}\selectfont, text=ink] at (\xaRight, 8.70) {$t = T_{\mathrm{total}}$};
+
+% Qubit labels and wires
+\foreach \qi/\yy in {0/\yaZero, 1/\yaOne, 2/\yaTwo, 3/\yaThree} {
+  \node[font=\fontsize{8.0}{8.6}\selectfont, text=ink, anchor=east] at (\xaLeft-0.12, \yy) {$|0\rangle\,q_{\qi}$};
+  \draw[ink!78, line width=0.8pt] (\xaLeft, \yy) -- (\xaRight, \yy);
+}
+
+% Col 1: 2\sqrt{X} gates
+\foreach \yy in {\yaZero, \yaOne, \yaTwo, \yaThree} {
+  \node[gate2sx] at (1.92, \yy) {$2\sqrt{X}$};
+}
+
+% Col 2: Virtual R_Z (0 ns) ticks
+\foreach \yy in {\yaZero, \yaOne, \yaTwo, \yaThree} {
+  \draw[tealc!85!black, line width=1.6pt] (2.90, \yy-0.19) -- (2.90, \yy+0.19);
+}
+\node[font=\fontsize{7.2}{8.0}\selectfont, text=tealc] at (2.90, 8.36) {Virtual $R_Z$};
+\node[font=\fontsize{7.2}{8.0}\selectfont, text=tealc] at (2.90, 5.74) {$0\text{ ns}$};
+
+% Col 3: Navy CZ/ECR on (q0,q1) and (q2,q3)
+\draw[gatecz] (3.92, \yaOne-0.18) rectangle (4.54, \yaZero+0.18);
+\node[font=\fontsize{7.0}{7.5}\selectfont, text=white, rotate=90] at (4.23, 7.64) {CZ/ECR};
+\draw[gatecz] (3.92, \yaThree-0.18) rectangle (4.54, \yaTwo+0.18);
+\node[font=\fontsize{7.0}{7.5}\selectfont, text=white, rotate=90] at (4.23, 6.44) {CZ/ECR};
+
+% Col 4 (ALAP flush right): Red CZ/ECR on (q1,q2) + Idle (T1/T2) on q0 and q3
+\draw[gateczred] (5.68, \yaTwo-0.18) rectangle (6.30, \yaOne+0.18);
+\node[font=\fontsize{7.0}{7.5}\selectfont, text=white, rotate=90] at (5.99, 7.04) {CZ/ECR};
+
+% Hatched pink Idle blocks on q0 and q3
+\foreach \yy in {\yaZero, \yaThree} {
+  \fill[idlebg, rounded corners=2.2pt] (5.38, \yy-0.18) rectangle (6.60, \yy+0.18);
+  \begin{scope}
+    \clip[rounded corners=2.2pt] (5.38, \yy-0.18) rectangle (6.60, \yy+0.18);
+    \foreach \xx in {5.20, 5.34, ..., 6.80} {
+      \draw[idlestroke, line width=0.6pt] (\xx, \yy-0.22) -- (\xx+0.26, \yy+0.22);
+    }
+  \end{scope}
+  \draw[idlestroke!90!brickc, line width=0.68pt, rounded corners=2.2pt] (5.38, \yy-0.18) rectangle (6.60, \yy+0.18);
+}
+\node[font=\fontsize{7.0}{7.8}\selectfont, text=brickc!92!black] at (5.99, 8.35) {Idle ($T_1/T_2$)};
+\node[font=\fontsize{7.0}{7.8}\selectfont, text=brickc!92!black] at (5.99, 5.74) {Idle ($T_1/T_2$)};
+
+% Transition arrow a -> b with H = \sum c_m P_m cleanly centered above
+\draw[flowarr] (7.02, 7.34) -- (8.82, 7.34);
+\node[font=\fontsize{7.4}{8.0}\selectfont, text=ink] at (7.92, 7.66) {$H={\textstyle\sum} c_m P_m$};
+
+% =========================================================================
+% PANEL (b): Backward Pauli Propagation  (Top-Right: x = 8.4..16.7, y = 5.5..10.9)
+% =========================================================================
+\node[ptitle] at (12.68, 10.58) {(b) Backward Pauli Propagation};
+\node[psub]   at (12.68, 10.10) {Poly-time pass (no $2^n$ statevector)};
+
+% Left/right dashed vertical timelines
+\draw[dashed, mutedborder, line width=0.8pt] (9.32, 5.84) -- (9.32, 6.62);
+\draw[dashed, mutedborder, line width=0.8pt] (16.05, 5.84) -- (16.05, 9.52);
+\node[font=\fontsize{7.8}{8.4}\selectfont, text=ink] at (16.05, 9.74) {$t = 0$};
+
+% Bottom timeline of Panel (b): t = T_total ---> backward ---> t = 0
+\node[font=\fontsize{7.6}{8.2}\selectfont, text=ink] at (9.32, 5.56) {$t = T_{\mathrm{total}}$};
+\node[font=\fontsize{7.6}{8.2}\selectfont, text=ink] at (16.05, 5.56) {$t = 0$};
+\draw[->, >={Stealth[length=4.8pt,width=3.6pt]}, ink!75, line width=0.9pt] (10.02, 5.56) -- (15.56, 5.56);
+\node[font=\fontsize{7.4}{8.0}\selectfont, text=ink, fill=white, inner sep=4pt] at (12.79, 5.56) {backward};
+
+% H Pauli term boxes
+\node[font=\fontsize{8.2}{8.8}\selectfont, text=ink] at (9.32, 8.30) {$H$};
+\node[hterm] (h1) at (9.32, 7.82) {$X_1 X_2$};
+\node[hterm] (h2) at (9.32, 7.34) {$Y_1 Y_2$};
+\node[hterm] (h3) at (9.32, 6.86) {$Z_1 Z_2$};
+
+% Entry stem into Readout ring
+\coordinate (rin) at (10.42, 7.34);
+\draw[navy, line width=1.3pt] (9.70, 7.34) -- (rin);
+
+% Track 1: Clifford (1-to-1) at y = 9.18
+\draw[navy, line width=1.65pt] (rin) .. controls (11.10, 7.34) and (11.02, 9.18) .. (11.88, 9.18);
+\draw[->, >={Stealth[length=5.2pt,width=4.2pt]}, navy, line width=1.65pt] (13.06, 9.18) -- (16.00, 9.18);
+\node[gatecz, minimum width=1.18cm, minimum height=0.44cm, font=\fontsize{7.6}{8.0}\selectfont, text=white] at (12.47, 9.18) {CZ/ECR};
+\node[font=\fontsize{7.4}{8.2}\selectfont, text=navy] at (12.47, 9.64) {Clifford (1-to-1)};
+
+% Track 2: Random R_Z (1:1 split) at y = 8.04
+\draw[amberc!90!amberdark, line width=1.65pt] (rin) .. controls (11.10, 7.34) and (11.16, 8.04) .. (11.92, 8.04);
+\draw[->, >={Stealth[length=5.2pt,width=4.2pt]}, amberc!90!amberdark, line width=1.55pt] (13.02, 8.04) .. controls (13.85, 8.04) and (14.40, 8.50) .. (16.00, 8.50);
+\draw[->, >={Stealth[length=5.2pt,width=4.2pt]}, amberc!90!amberdark, line width=1.55pt] (13.02, 8.04) .. controls (13.85, 8.04) and (14.40, 7.58) .. (16.00, 7.58);
+\node[gaterz] at (12.47, 8.04) {$R_Z(\theta)$};
+\node[font=\fontsize{7.4}{8.2}\selectfont, text=amberdark] at (12.47, 8.50) {Random $R_Z$ (1:1 split)};
+\node[font=\fontsize{7.5}{8.0}\selectfont, text=amberdark] at (14.78, 8.64) {$1/2$};
+\node[font=\fontsize{7.5}{8.0}\selectfont, text=amberdark] at (14.78, 7.82) {$1/2$};
+
+% Inactive gate outside lightcone at y = 7.22
+\node[gaterzdead] at (12.47, 7.22) {$R_Z$};
+\node[font=\fontsize{7.2}{7.8}\selectfont, text=mutedtext, anchor=west] at (12.86, 7.22) {outside lightcone};
+
+% Track 3: Gate & T1/T2 decay + Top-K_beam pruning at y = 6.58 (plenty of clearance above timeline y=5.56!)
+\draw[steelc, line width=1.60pt] (rin) .. controls (10.95, 7.34) and (10.95, 6.58) .. (11.68, 6.58);
+\draw[steelc!85, line width=1.15pt] (11.68, 6.58) -- (13.38, 6.58);
+% Wavy brick-red noise dissipation squiggles
+\draw[->, >={Stealth[length=4.0pt,width=3.0pt]}, brickc, line width=0.9pt, decorate, decoration={snake, amplitude=1.35pt, segment length=5.2pt, post length=3.2pt}] (11.82, 6.70) -- (12.86, 6.88);
+\draw[->, >={Stealth[length=4.0pt,width=3.0pt]}, brickc, line width=0.9pt, decorate, decoration={snake, amplitude=1.35pt, segment length=5.2pt, post length=3.2pt}] (11.82, 6.46) -- (12.86, 6.32);
+\node[font=\fontsize{7.0}{7.6}\selectfont, text=brickc] at (12.32, 6.08) {Gate \& $T_1/T_2$ decay};
+
+% Surviving vs pruned branches after x = 13.38
+\draw[->, >={Stealth[length=4.8pt,width=3.8pt]}, steelc, line width=1.3pt] (13.38, 6.62) .. controls (14.20, 6.62) and (14.80, 6.90) .. (16.00, 7.02);
+\draw[->, >={Stealth[length=4.0pt,width=3.0pt]}, steelc!45, line width=0.8pt] (13.38, 6.54) .. controls (14.20, 6.54) and (14.80, 6.34) .. (16.00, 6.24);
+
+% Vertical Top-K_beam pruning cutoff line + clean label well above bottom timeline
+\draw[dashed, brickc!85, line width=0.9pt] (14.72, 6.18) -- (14.72, 7.06);
+\node[font=\fontsize{6.9}{7.5}\selectfont, text=brickc] at (14.78, 5.96) {Top-$K_{\mathrm{beam}}$ pruning};
+
+% Readout noise ring ON TOP of origin
+\fill[idlebg] (rin) ellipse [x radius=0.115cm, y radius=0.31cm];
+\draw[brickc, line width=1.65pt] (rin) ellipse [x radius=0.115cm, y radius=0.31cm];
+\node[font=\fontsize{7.1}{7.8}\selectfont, text=brickc, align=center] at (10.42, 6.68) {Readout\\[-1pt]noise};
+
+% =========================================================================
+% ROW-TO-ROW TRANSITION INDICATOR ON HORIZONTAL DIVIDER
+% =========================================================================
+\node[font=\fontsize{7.2}{8.0}\selectfont\itshape, text=subink, fill=white, inner xsep=6pt, inner ysep=1.5pt] at (8.42, 5.26)
+  {Read out surviving Pauli spectrum at $t = 0$ $\;\downarrow$};
+
+% =========================================================================
+% PANEL (c): Five Physical Descriptors (t = 0)  (Bottom-Left: x = 0..8.8, y = 0.1..4.95)
+% =========================================================================
+\node[ptitle] at (4.42, 4.66) {(c) Five Physical Descriptors ($t = 0$)};
+
+% LEFT HALF OF PANEL (c): Bar chart of surviving weights (x = 0.78 .. 5.25)
+% Top brace: Total weight (log S_surv)
+\draw[decorate, decoration={brace, amplitude=5.2pt, raise=2pt}, ink!75, line width=0.8pt] (0.80, 3.84) -- (5.16, 3.84);
+\node[font=\fontsize{7.8}{8.6}\selectfont, text=ink] at (2.98, 4.24) {Total weight ($\log S_{\mathrm{surv}}$)};
+
+\def\xcAxis{0.82}
+\def\ycAxis{0.76}
+\draw[ink!85, line width=0.9pt] (\xcAxis, \ycAxis) -- (\xcAxis, 3.30);
+\draw[ink!85, line width=0.9pt] (\xcAxis, \ycAxis) -- (5.26, \ycAxis);
+\node[font=\fontsize{7.8}{8.4}\selectfont, text=ink, rotate=90] at (0.46, 2.02) {Weight $w_P(0)$};
+
+% 9 descending bars with ultra-clean spacing
+\def\bw{0.31}
+\def\bstep{0.47}
+\foreach \idx/\hh/\bcol/\xlbl/\xsh in {
+  0/2.18/tealc/{$Z_0Z_1$}/0pt,
+  1/1.72/tealc/{$Z_1$}/0pt,
+  2/1.26/navy/{$X_0Y_1$}/-2.0pt,
+  3/0.96/navy/{$Y_0Z_1X_2$}/3.0pt,
+  4/0.72/navy/{$\cdots$}/7.5pt,
+  5/0.55/steelc/{}/0pt,
+  6/0.42/steelc/{}/0pt,
+  7/0.31/steelsoft/{}/0pt,
+  8/0.22/steelsoft!80/{}/0pt%
+} {
+  \pgfmathsetmacro{\bx}{\xcAxis + 0.16 + \idx * \bstep}
+  \fill[\bcol] (\bx, \ycAxis+0.01) rectangle (\bx+\bw, \ycAxis+\hh);
+  \node[font=\fontsize{6.0}{6.6}\selectfont, text=ink, xshift=\xsh] at (\bx+0.5*\bw, \ycAxis-0.23) {\xlbl};
+}
+
+% Diagonal {I, Z} (log V_diag) brace over bars 0 & 1
+\draw[decorate, decoration={brace, amplitude=4.0pt, raise=2pt}, tealc, line width=0.8pt] (0.96, 3.00) -- (1.78, 3.00);
+\node[font=\fontsize{7.2}{8.2}\selectfont, text=tealc, align=center] at (1.58, 3.48) {Diagonal $\{I, Z\}$\\[-1pt]($\log V_{\mathrm{diag}}$)};
+
+% Spread entropy (H_Pauli) horizontal double arrow
+\draw[<->, >={Stealth[length=4.8pt,width=3.6pt]}, ink!75, line width=0.9pt] (1.92, 2.26) -- (5.04, 2.26);
+\node[font=\fontsize{7.4}{8.4}\selectfont, text=ink, align=center] at (3.48, 2.68) {Spread entropy\\[-1pt]($H_{\mathrm{Pauli}}$)};
+
+% RIGHT HALF OF PANEL (c): Two crisp visual descriptor blocks (x = 5.55 .. 8.55)
+% Block 1: Mean operator size \bar{w}_Pauli
+\def\yRowOne{3.08}
+\draw[ink!60, line width=0.85pt] (5.68, \yRowOne) -- (8.16, \yRowOne);
+\foreach \xi/\sym/\isact in {5.82/X/1, 6.55/I/0, 7.28/Z/1, 8.01/Y/1} {
+  \ifnum\isact=1
+    \node[rectangle, rounded corners=2.6pt, fill=navy, draw=navy!80!black, line width=0.65pt, minimum width=0.45cm, minimum height=0.45cm, inner sep=0pt, font=\fontsize{8.2}{8.8}\selectfont, text=white] at (\xi, \yRowOne) {$\sym$};
+  \else
+    \node[rectangle, rounded corners=2.6pt, fill=white, draw=mutedborder, line width=0.8pt, minimum width=0.45cm, minimum height=0.45cm, inner sep=0pt, font=\fontsize{8.2}{8.8}\selectfont, text=mutedtext] at (\xi, \yRowOne) {$\sym$};
+  \fi
+}
+\node[font=\fontsize{7.6}{8.6}\selectfont, text=ink, align=center] at (6.92, 2.46) {Mean operator size $\bar{w}_{\mathrm{Pauli}}$};
+
+% Block 2: Active lightcone gates M_eff
+\def\yRowTwo{1.42}
+\draw[ink!60, line width=0.85pt] (5.68, \yRowTwo) -- (8.16, \yRowTwo);
+\foreach \xi/\isact in {5.82/1, 6.55/1, 7.28/1, 8.01/0} {
+  \ifnum\isact=1
+    \node[rectangle, rounded corners=2.6pt, fill=amberc, draw=amberdark, line width=0.7pt, minimum width=0.45cm, minimum height=0.45cm, inner sep=0pt, font=\fontsize{7.5}{8.0}\selectfont, text=ink] at (\xi, \yRowTwo) {$R_Z$};
+  \else
+    \node[rectangle, rounded corners=2.6pt, fill=mutedfill, draw=mutedborder, line width=0.7pt, minimum width=0.45cm, minimum height=0.45cm, inner sep=0pt, font=\fontsize{7.5}{8.0}\selectfont, text=mutedtext] at (\xi, \yRowTwo) {$R_Z$};
+  \fi
+}
+\node[font=\fontsize{7.6}{8.6}\selectfont, text=ink, align=center] at (6.92, 0.80) {Active lightcone gates $M_{\mathrm{eff}}$};
+
+% Transition arrow c -> d (generous separation from \bar{w}_Pauli)
+\draw[flowarr] (8.72, 2.34) -- (9.46, 2.34);
+
+% =========================================================================
+% PANEL (d): Surrogate Prescreening  (Bottom-Right: x = 9.4..16.75, y = 0.1..4.95)
+% =========================================================================
+\node[ptitle] at (13.06, 4.66) {(d) Surrogate Prescreening};
+
+% Left side of Panel (d): Mini 5-bar icon -> MLP Surrogate -> \hat{y}
+\def\xdBar{9.58}
+\def\ydBar{1.90}
+\draw[ink!85, line width=0.85pt] (\xdBar, \ydBar) -- (\xdBar, \ydBar+0.96);
+\draw[ink!85, line width=0.85pt] (\xdBar, \ydBar) -- (\xdBar+1.00, \ydBar);
+\foreach \idx/\hh/\bcol in {0/0.84/navy, 1/0.68/navy, 2/0.50/steelc, 3/0.36/steelsoft, 4/0.22/tealc!75} {
+  \pgfmathsetmacro{\bx}{\xdBar + 0.08 + \idx * 0.18}
+  \fill[\bcol] (\bx, \ydBar+0.01) rectangle (\bx+0.12, \ydBar+\hh);
+}
+\node[font=\fontsize{7.2}{8.0}\selectfont, text=subink] at (10.08, 1.56) {$5$d vector};
+
+% Arrow mini-bar -> MLP
+\draw[flowarr] (10.66, 2.34) -- (11.00, 2.34);
+
+% MLP Surrogate label above network
+\node[font=\fontsize{8.0}{9.0}\selectfont, text=ink] at (11.98, 3.66) {MLP Surrogate};
+
+% 3-layer + output neural network (4 -> 5 -> 4 -> 1)
+\foreach \i/\yy in {1/2.86, 2/2.51, 3/2.16, 4/1.81} { \coordinate (L1-\i) at (11.20, \yy); }
+\foreach \j/\yy in {1/3.04, 2/2.69, 3/2.34, 4/1.99, 5/1.64} { \coordinate (L2-\j) at (11.78, \yy); }
+\foreach \k/\yy in {1/2.86, 2/2.51, 3/2.16, 4/1.81} { \coordinate (L3-\k) at (12.36, \yy); }
+\coordinate (L4-1) at (12.88, 2.34);
+
+\foreach \i in {1,...,4} { \foreach \j in {1,...,5} { \draw[navy!50, line width=0.48pt] (L1-\i) -- (L2-\j); } }
+\foreach \j in {1,...,5} { \foreach \k in {1,...,4} { \draw[navy!50, line width=0.48pt] (L2-\j) -- (L3-\k); } }
+\foreach \k in {1,...,4} { \draw[navy!55, line width=0.58pt] (L3-\k) -- (L4-1); }
+
+\foreach \i in {1,...,4} { \fill[navy!85!steelc] (L1-\i) circle [radius=2.9pt]; \draw[navy, line width=0.55pt] (L1-\i) circle [radius=2.9pt]; }
+\foreach \j in {1,...,5} { \fill[navy!85!steelc] (L2-\j) circle [radius=2.9pt]; \draw[navy, line width=0.55pt] (L2-\j) circle [radius=2.9pt]; }
+\foreach \k in {1,...,4} { \fill[navy!85!steelc] (L3-\k) circle [radius=2.9pt]; \draw[navy, line width=0.55pt] (L3-\k) circle [radius=2.9pt]; }
+\fill[navy!85!steelc] (L4-1) circle [radius=3.1pt]; \draw[navy, line width=0.55pt] (L4-1) circle [radius=3.1pt];
+
+% Output arrow MLP -> Ranked pool with \hat{y} label above
+\draw[flowarr] (13.02, 2.34) -- (13.66, 2.34);
+\node[font=\fontsize{8.8}{9.4}\selectfont, text=ink] at (13.34, 2.66) {$\hat{y}$};
+
+% Right side of Panel (d): Top-k Ranked Pool -> Full VQE Training
+\def\xdRank{13.84}
+\def\ydRank{1.78}
+\draw[ink!85, line width=0.9pt] (\xdRank, \ydRank) -- (\xdRank, 3.58);
+\draw[ink!85, line width=0.9pt] (\xdRank, \ydRank) -- (16.46, \ydRank);
+
+\foreach \idx/\hh/\bcol in {
+  0/1.56/navy,
+  1/1.34/navy,
+  2/1.10/navy,
+  3/0.78/bargray,
+  4/0.58/bargray,
+  5/0.43/bargray!80,
+  6/0.30/bargray!65%
+} {
+  \pgfmathsetmacro{\bx}{\xdRank + 0.14 + \idx * 0.345}
+  \fill[\bcol] (\bx, \ydRank+0.01) rectangle (\bx+0.24, \ydRank+\hh);
+}
+\node[font=\fontsize{7.2}{8.0}\selectfont, text=subink] at (15.15, 1.50) {Ranked candidate pool};
+
+% Top-k brace + crisp checkmark
+\draw[decorate, decoration={brace, amplitude=4.2pt, raise=2pt}, ink!75, line width=0.8pt] (13.96, 3.42) -- (14.96, 3.42);
+\node[font=\fontsize{7.8}{8.6}\selectfont, text=ink, anchor=west] at (13.86, 3.92) {Top-$k$ selected};
+\draw[tealc, line width=1.65pt, line cap=round, line join=round] (15.92, 3.92) -- (16.01, 3.82) -- (16.19, 4.04);
+
+% Down-right clean arrow from Top-k pool -> Full VQE Training
+\draw[flowarr] (15.15, 1.24) -- (15.15, 0.90);
+\node[rectangle, rounded corners=3.2pt, fill=white, draw=navy!85, line width=0.85pt, minimum width=2.55cm, minimum height=0.56cm, align=center, font=\fontsize{8.0}{9.0}\selectfont\bfseries, text=navy] at (15.15, 0.56) {Full VQE Training};
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,1928 @@
+{
+  "heron_1d_heis": {
+    "nominal_backend": "fake_fez",
+    "transfer_backend": "fake_torino",
+    "part_a_exact_aer": {
+      "n_circuits": 60,
+      "total_swaps": 0,
+      "native_gpu_vs_aer_mae": 2.543659802294688e-05,
+      "native_gpu_vs_aer_max": 9.015847997151383e-05,
+      "native_gpu_vs_aer_rho": 1.0,
+      "static_vs_aer_mae": 0.016076729502664634,
+      "static_vs_aer_rho": 0.9997221450402891,
+      "wilcoxon_p": 1.6295557943119345e-11
+    },
+    "part_b_cross_snapshot": {
+      "n_circuits": 200,
+      "mean_shift": -0.7909,
+      "label_rank_rho": 0.993,
+      "prescreening": {
+        "zero_shot_transfer": {
+          "summary": {
+            "Random": {
+              "rho_mean": -0.0014,
+              "rho_std": 0.0705,
+              "mean_sk": 6.9434,
+              "std_sk": 0.3795,
+              "best_sk": 8.8923
+            },
+            "ESP_ALAP": {
+              "rho_mean": 0.0591,
+              "rho_std": 0.0938,
+              "mean_sk": 6.9947,
+              "std_sk": 0.603,
+              "best_sk": 9.0129
+            },
+            "Depth": {
+              "rho_mean": 0.2852,
+              "rho_std": 0.0593,
+              "mean_sk": 7.4158,
+              "std_sk": 0.1819,
+              "best_sk": 8.8806
+            },
+            "Gate_Counts": {
+              "rho_mean": 0.6895,
+              "rho_std": 0.0427,
+              "mean_sk": 8.2593,
+              "std_sk": 0.2172,
+              "best_sk": 9.3711
+            },
+            "N_depth": {
+              "rho_mean": 0.4649,
+              "rho_std": 0.0595,
+              "mean_sk": 7.6973,
+              "std_sk": 0.2336,
+              "best_sk": 9.2171
+            },
+            "Graph-Measure": {
+              "rho_mean": 0.6434,
+              "rho_std": 0.0513,
+              "mean_sk": 8.2372,
+              "std_sk": 0.2786,
+              "best_sk": 9.4455
+            },
+            "Hardware_DAG": {
+              "rho_mean": 0.6852,
+              "rho_std": 0.0356,
+              "mean_sk": 8.3171,
+              "std_sk": 0.2255,
+              "best_sk": 9.4254
+            },
+            "Haar_Expr": {
+              "rho_mean": 0.6918,
+              "rho_std": 0.0354,
+              "mean_sk": 8.49,
+              "std_sk": 0.1324,
+              "best_sk": 9.5352
+            },
+            "AFTP": {
+              "rho_mean": 0.7367,
+              "rho_std": 0.0353,
+              "mean_sk": 8.1599,
+              "std_sk": 0.2418,
+              "best_sk": 9.4453
+            },
+            "PauliTrace_Noiseless": {
+              "rho_mean": 0.7702,
+              "rho_std": 0.0294,
+              "mean_sk": 8.5933,
+              "std_sk": 0.1602,
+              "best_sk": 9.4839
+            },
+            "PauliTrace": {
+              "rho_mean": 0.7623,
+              "rho_std": 0.0309,
+              "mean_sk": 8.5542,
+              "std_sk": 0.1611,
+              "best_sk": 9.5176
+            },
+            "AFTP-QAS+PauliTrace": {
+              "rho_mean": 0.8086,
+              "rho_std": 0.0292,
+              "mean_sk": 8.5638,
+              "std_sk": 0.2061,
+              "best_sk": 9.4966
+            }
+          },
+          "pvals": {
+            "PauliTrace": {
+              "Random": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "Gate_Counts": {
+                "p_rho": 4e-06,
+                "p_mean": 8.2e-05
+              },
+              "Graph-Measure": {
+                "p_rho": 2e-06,
+                "p_mean": 0.00021
+              },
+              "Hardware_DAG": {
+                "p_rho": 4e-06,
+                "p_mean": 0.000261
+              },
+              "Haar_Expr": {
+                "p_rho": 2e-06,
+                "p_mean": 0.189348
+              },
+              "AFTP": {
+                "p_rho": 0.012079,
+                "p_mean": 2.7e-05
+              },
+              "PauliTrace_Noiseless": {
+                "p_rho": 0.008308,
+                "p_mean": 0.430433
+              }
+            },
+            "AFTP-QAS+PauliTrace": {
+              "Random": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "Gate_Counts": {
+                "p_rho": 2e-06,
+                "p_mean": 6.3e-05
+              },
+              "Graph-Measure": {
+                "p_rho": 2e-06,
+                "p_mean": 1e-05
+              },
+              "Hardware_DAG": {
+                "p_rho": 2e-06,
+                "p_mean": 0.000105
+              },
+              "Haar_Expr": {
+                "p_rho": 2e-06,
+                "p_mean": 0.153646
+              },
+              "AFTP": {
+                "p_rho": 2e-06,
+                "p_mean": 1.3e-05
+              },
+              "PauliTrace_Noiseless": {
+                "p_rho": 2.7e-05,
+                "p_mean": 0.498009
+              },
+              "PauliTrace": {
+                "p_rho": 4e-06,
+                "p_mean": 0.985435
+              }
+            }
+          }
+        },
+        "direct_external_fit": {
+          "summary": {
+            "Random": {
+              "rho_mean": -0.0014,
+              "rho_std": 0.0705,
+              "mean_sk": 6.9434,
+              "std_sk": 0.3795,
+              "best_sk": 8.8923
+            },
+            "ESP_ALAP": {
+              "rho_mean": 0.0429,
+              "rho_std": 0.1026,
+              "mean_sk": 6.9515,
+              "std_sk": 0.6515,
+              "best_sk": 8.9581
+            },
+            "Depth": {
+              "rho_mean": 0.2852,
+              "rho_std": 0.0593,
+              "mean_sk": 7.4158,
+              "std_sk": 0.1819,
+              "best_sk": 8.8806
+            },
+            "Gate_Counts": {
+              "rho_mean": 0.6954,
+              "rho_std": 0.0359,
+              "mean_sk": 8.3378,
+              "std_sk": 0.1872,
+              "best_sk": 9.489
+            },
+            "N_depth": {
+              "rho_mean": 0.4798,
+              "rho_std": 0.0529,
+              "mean_sk": 7.7859,
+              "std_sk": 0.2203,
+              "best_sk": 9.1784
+            },
+            "Graph-Measure": {
+              "rho_mean": 0.6397,
+              "rho_std": 0.0565,
+              "mean_sk": 8.2495,
+              "std_sk": 0.246,
+              "best_sk": 9.4462
+            },
+            "Hardware_DAG": {
+              "rho_mean": 0.685,
+              "rho_std": 0.0396,
+              "mean_sk": 8.2642,
+              "std_sk": 0.2303,
+              "best_sk": 9.4404
+            },
+            "Haar_Expr": {
+              "rho_mean": 0.6918,
+              "rho_std": 0.0354,
+              "mean_sk": 8.49,
+              "std_sk": 0.1324,
+              "best_sk": 9.5352
+            },
+            "AFTP": {
+              "rho_mean": 0.7375,
+              "rho_std": 0.036,
+              "mean_sk": 8.1329,
+              "std_sk": 0.244,
+              "best_sk": 9.3996
+            },
+            "PauliTrace_Noiseless": {
+              "rho_mean": 0.7684,
+              "rho_std": 0.0293,
+              "mean_sk": 8.5558,
+              "std_sk": 0.1734,
+              "best_sk": 9.4806
+            },
+            "PauliTrace": {
+              "rho_mean": 0.7608,
+              "rho_std": 0.0303,
+              "mean_sk": 8.5674,
+              "std_sk": 0.1649,
+              "best_sk": 9.5352
+            },
+            "AFTP-QAS+PauliTrace": {
+              "rho_mean": 0.8106,
+              "rho_std": 0.0247,
+              "mean_sk": 8.5796,
+              "std_sk": 0.1803,
+              "best_sk": 9.5063
+            }
+          },
+          "pvals": {
+            "PauliTrace": {
+              "Random": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "Gate_Counts": {
+                "p_rho": 1e-05,
+                "p_mean": 0.000395
+              },
+              "Graph-Measure": {
+                "p_rho": 2e-06,
+                "p_mean": 2.7e-05
+              },
+              "Hardware_DAG": {
+                "p_rho": 1e-05,
+                "p_mean": 2e-06
+              },
+              "Haar_Expr": {
+                "p_rho": 2e-06,
+                "p_mean": 0.063723
+              },
+              "AFTP": {
+                "p_rho": 0.036234,
+                "p_mean": 4e-06
+              },
+              "PauliTrace_Noiseless": {
+                "p_rho": 0.000851,
+                "p_mean": 0.627416
+              }
+            },
+            "AFTP-QAS+PauliTrace": {
+              "Random": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "Gate_Counts": {
+                "p_rho": 2e-06,
+                "p_mean": 6e-06
+              },
+              "Graph-Measure": {
+                "p_rho": 2e-06,
+                "p_mean": 4e-06
+              },
+              "Hardware_DAG": {
+                "p_rho": 2e-06,
+                "p_mean": 4e-06
+              },
+              "Haar_Expr": {
+                "p_rho": 2e-06,
+                "p_mean": 0.123093
+              },
+              "AFTP": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "PauliTrace_Noiseless": {
+                "p_rho": 2e-06,
+                "p_mean": 0.728506
+              },
+              "PauliTrace": {
+                "p_rho": 2e-06,
+                "p_mean": 0.784126
+              }
+            }
+          }
+        }
+      }
+    },
+    "part_c_crosstalk_coherent": {
+      "n_circuits": 200,
+      "crosstalk_hz": 40000.0,
+      "parallel_xtalk_hz": 100000.0,
+      "overrot_1q_rad": 0.005,
+      "overrot_2q_rad": 0.02,
+      "mean_shift": -0.0673,
+      "label_rank_rho": 0.9966,
+      "prescreening": {
+        "zero_shot_transfer": {
+          "summary": {
+            "Random": {
+              "rho_mean": 0.0011,
+              "rho_std": 0.0723,
+              "mean_sk": 7.6648,
+              "std_sk": 0.4077,
+              "best_sk": 9.6757
+            },
+            "ESP_ALAP": {
+              "rho_mean": 0.0545,
+              "rho_std": 0.093,
+              "mean_sk": 7.7191,
+              "std_sk": 0.6373,
+              "best_sk": 9.8723
+            },
+            "Depth": {
+              "rho_mean": 0.2747,
+              "rho_std": 0.0623,
+              "mean_sk": 8.1682,
+              "std_sk": 0.208,
+              "best_sk": 9.7801
+            },
+            "Gate_Counts": {
+              "rho_mean": 0.6867,
+              "rho_std": 0.0417,
+              "mean_sk": 9.0701,
+              "std_sk": 0.2383,
+              "best_sk": 10.3477
+            },
+            "N_depth": {
+              "rho_mean": 0.4491,
+              "rho_std": 0.0614,
+              "mean_sk": 8.4706,
+              "std_sk": 0.2528,
+              "best_sk": 10.1485
+            },
+            "Graph-Measure": {
+              "rho_mean": 0.638,
+              "rho_std": 0.0478,
+              "mean_sk": 9.0691,
+              "std_sk": 0.3067,
+              "best_sk": 10.4327
+            },
+            "Hardware_DAG": {
+              "rho_mean": 0.6802,
+              "rho_std": 0.0376,
+              "mean_sk": 9.1145,
+              "std_sk": 0.2467,
+              "best_sk": 10.3669
+            },
+            "Haar_Expr": {
+              "rho_mean": 0.6884,
+              "rho_std": 0.0357,
+              "mean_sk": 9.3334,
+              "std_sk": 0.1379,
+              "best_sk": 10.4921
+            },
+            "AFTP": {
+              "rho_mean": 0.7316,
+              "rho_std": 0.0356,
+              "mean_sk": 8.9766,
+              "std_sk": 0.2652,
+              "best_sk": 10.4302
+            },
+            "PauliTrace_Noiseless": {
+              "rho_mean": 0.7671,
+              "rho_std": 0.0281,
+              "mean_sk": 9.451,
+              "std_sk": 0.1815,
+              "best_sk": 10.4441
+            },
+            "PauliTrace": {
+              "rho_mean": 0.7582,
+              "rho_std": 0.0303,
+              "mean_sk": 9.3917,
+              "std_sk": 0.1684,
+              "best_sk": 10.4695
+            },
+            "AFTP-QAS+PauliTrace": {
+              "rho_mean": 0.8052,
+              "rho_std": 0.0299,
+              "mean_sk": 9.4201,
+              "std_sk": 0.2186,
+              "best_sk": 10.4668
+            }
+          },
+          "pvals": {
+            "PauliTrace": {
+              "Random": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "Gate_Counts": {
+                "p_rho": 6e-06,
+                "p_mean": 8.2e-05
+              },
+              "Graph-Measure": {
+                "p_rho": 2e-06,
+                "p_mean": 0.000483
+              },
+              "Hardware_DAG": {
+                "p_rho": 4e-06,
+                "p_mean": 0.00021
+              },
+              "Haar_Expr": {
+                "p_rho": 2e-06,
+                "p_mean": 0.176853
+              },
+              "AFTP": {
+                "p_rho": 0.013617,
+                "p_mean": 1.9e-05
+              },
+              "PauliTrace_Noiseless": {
+                "p_rho": 0.003654,
+                "p_mean": 0.230513
+              }
+            },
+            "AFTP-QAS+PauliTrace": {
+              "Random": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "Gate_Counts": {
+                "p_rho": 2e-06,
+                "p_mean": 2.7e-05
+              },
+              "Graph-Measure": {
+                "p_rho": 2e-06,
+                "p_mean": 1e-05
+              },
+              "Hardware_DAG": {
+                "p_rho": 2e-06,
+                "p_mean": 4.8e-05
+              },
+              "Haar_Expr": {
+                "p_rho": 2e-06,
+                "p_mean": 0.105398
+              },
+              "AFTP": {
+                "p_rho": 2e-06,
+                "p_mean": 1.3e-05
+              },
+              "PauliTrace_Noiseless": {
+                "p_rho": 2.7e-05,
+                "p_mean": 0.474905
+              },
+              "PauliTrace": {
+                "p_rho": 4e-06,
+                "p_mean": 0.840822
+              }
+            }
+          }
+        },
+        "direct_external_fit": {
+          "summary": {
+            "Random": {
+              "rho_mean": 0.0011,
+              "rho_std": 0.0723,
+              "mean_sk": 7.6648,
+              "std_sk": 0.4077,
+              "best_sk": 9.6757
+            },
+            "ESP_ALAP": {
+              "rho_mean": 0.0251,
+              "rho_std": 0.1055,
+              "mean_sk": 7.6249,
+              "std_sk": 0.6818,
+              "best_sk": 9.7913
+            },
+            "Depth": {
+              "rho_mean": 0.2747,
+              "rho_std": 0.0623,
+              "mean_sk": 8.1682,
+              "std_sk": 0.208,
+              "best_sk": 9.7801
+            },
+            "Gate_Counts": {
+              "rho_mean": 0.6924,
+              "rho_std": 0.0367,
+              "mean_sk": 9.0406,
+              "std_sk": 0.2526,
+              "best_sk": 10.332
+            },
+            "N_depth": {
+              "rho_mean": 0.4568,
+              "rho_std": 0.0571,
+              "mean_sk": 8.5386,
+              "std_sk": 0.2699,
+              "best_sk": 10.1615
+            },
+            "Graph-Measure": {
+              "rho_mean": 0.6372,
+              "rho_std": 0.0478,
+              "mean_sk": 9.0674,
+              "std_sk": 0.2508,
+              "best_sk": 10.4366
+            },
+            "Hardware_DAG": {
+              "rho_mean": 0.6838,
+              "rho_std": 0.0347,
+              "mean_sk": 9.0398,
+              "std_sk": 0.2194,
+              "best_sk": 10.3698
+            },
+            "Haar_Expr": {
+              "rho_mean": 0.6884,
+              "rho_std": 0.0357,
+              "mean_sk": 9.3334,
+              "std_sk": 0.1379,
+              "best_sk": 10.4921
+            },
+            "AFTP": {
+              "rho_mean": 0.7315,
+              "rho_std": 0.0357,
+              "mean_sk": 8.9909,
+              "std_sk": 0.2623,
+              "best_sk": 10.4362
+            },
+            "PauliTrace_Noiseless": {
+              "rho_mean": 0.7638,
+              "rho_std": 0.0313,
+              "mean_sk": 9.4546,
+              "std_sk": 0.1905,
+              "best_sk": 10.4513
+            },
+            "PauliTrace": {
+              "rho_mean": 0.7485,
+              "rho_std": 0.0385,
+              "mean_sk": 9.3549,
+              "std_sk": 0.3098,
+              "best_sk": 10.448
+            },
+            "AFTP-QAS+PauliTrace": {
+              "rho_mean": 0.8031,
+              "rho_std": 0.0243,
+              "mean_sk": 9.4405,
+              "std_sk": 0.2018,
+              "best_sk": 10.4526
+            }
+          },
+          "pvals": {
+            "PauliTrace": {
+              "Random": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "Gate_Counts": {
+                "p_rho": 8.2e-05,
+                "p_mean": 0.000395
+              },
+              "Graph-Measure": {
+                "p_rho": 4e-06,
+                "p_mean": 0.000708
+              },
+              "Hardware_DAG": {
+                "p_rho": 6.3e-05,
+                "p_mean": 0.000483
+              },
+              "Haar_Expr": {
+                "p_rho": 2.7e-05,
+                "p_mean": 0.368277
+              },
+              "AFTP": {
+                "p_rho": 0.123093,
+                "p_mean": 0.000322
+              },
+              "PauliTrace_Noiseless": {
+                "p_rho": 0.00639,
+                "p_mean": 0.354669
+              }
+            },
+            "AFTP-QAS+PauliTrace": {
+              "Random": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "Gate_Counts": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "Graph-Measure": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "Hardware_DAG": {
+                "p_rho": 2e-06,
+                "p_mean": 6e-06
+              },
+              "Haar_Expr": {
+                "p_rho": 2e-06,
+                "p_mean": 0.048441
+              },
+              "AFTP": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "PauliTrace_Noiseless": {
+                "p_rho": 1.3e-05,
+                "p_mean": 0.701181
+              },
+              "PauliTrace": {
+                "p_rho": 2e-06,
+                "p_mean": 0.261099
+              }
+            }
+          }
+        }
+      }
+    },
+    "part_d_combined_xfer_plus_crosstalk": {
+      "n_circuits": 200,
+      "mean_shift": -0.8345,
+      "label_rank_rho": 0.9909,
+      "prescreening": {
+        "zero_shot_transfer": {
+          "summary": {
+            "Random": {
+              "rho_mean": -0.0014,
+              "rho_std": 0.0694,
+              "mean_sk": 6.8956,
+              "std_sk": 0.3745,
+              "best_sk": 8.8023
+            },
+            "ESP_ALAP": {
+              "rho_mean": 0.0396,
+              "rho_std": 0.0818,
+              "mean_sk": 6.9036,
+              "std_sk": 0.5764,
+              "best_sk": 8.9084
+            },
+            "Depth": {
+              "rho_mean": 0.2645,
+              "rho_std": 0.0607,
+              "mean_sk": 7.3166,
+              "std_sk": 0.1816,
+              "best_sk": 8.7847
+            },
+            "Gate_Counts": {
+              "rho_mean": 0.6905,
+              "rho_std": 0.0427,
+              "mean_sk": 8.1968,
+              "std_sk": 0.2193,
+              "best_sk": 9.2886
+            },
+            "N_depth": {
+              "rho_mean": 0.4609,
+              "rho_std": 0.0639,
+              "mean_sk": 7.6551,
+              "std_sk": 0.2426,
+              "best_sk": 9.1435
+            },
+            "Graph-Measure": {
+              "rho_mean": 0.6404,
+              "rho_std": 0.05,
+              "mean_sk": 8.1715,
+              "std_sk": 0.2765,
+              "best_sk": 9.3608
+            },
+            "Hardware_DAG": {
+              "rho_mean": 0.6868,
+              "rho_std": 0.0367,
+              "mean_sk": 8.2539,
+              "std_sk": 0.2258,
+              "best_sk": 9.3461
+            },
+            "Haar_Expr": {
+              "rho_mean": 0.6951,
+              "rho_std": 0.0355,
+              "mean_sk": 8.4302,
+              "std_sk": 0.1269,
+              "best_sk": 9.4559
+            },
+            "AFTP": {
+              "rho_mean": 0.7371,
+              "rho_std": 0.0349,
+              "mean_sk": 8.0949,
+              "std_sk": 0.2383,
+              "best_sk": 9.3594
+            },
+            "PauliTrace_Noiseless": {
+              "rho_mean": 0.7675,
+              "rho_std": 0.0283,
+              "mean_sk": 8.5327,
+              "std_sk": 0.1592,
+              "best_sk": 9.4215
+            },
+            "PauliTrace": {
+              "rho_mean": 0.7592,
+              "rho_std": 0.0304,
+              "mean_sk": 8.4931,
+              "std_sk": 0.1653,
+              "best_sk": 9.4394
+            },
+            "AFTP-QAS+PauliTrace": {
+              "rho_mean": 0.8079,
+              "rho_std": 0.0296,
+              "mean_sk": 8.5018,
+              "std_sk": 0.2079,
+              "best_sk": 9.4233
+            }
+          },
+          "pvals": {
+            "PauliTrace": {
+              "Random": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "Gate_Counts": {
+                "p_rho": 6e-06,
+                "p_mean": 0.000105
+              },
+              "Graph-Measure": {
+                "p_rho": 2e-06,
+                "p_mean": 0.000168
+              },
+              "Hardware_DAG": {
+                "p_rho": 4e-06,
+                "p_mean": 0.000261
+              },
+              "Haar_Expr": {
+                "p_rho": 2e-06,
+                "p_mean": 0.189348
+              },
+              "AFTP": {
+                "p_rho": 0.023951,
+                "p_mean": 2.7e-05
+              },
+              "PauliTrace_Noiseless": {
+                "p_rho": 0.00639,
+                "p_mean": 0.430433
+              }
+            },
+            "AFTP-QAS+PauliTrace": {
+              "Random": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "Gate_Counts": {
+                "p_rho": 2e-06,
+                "p_mean": 6.3e-05
+              },
+              "Graph-Measure": {
+                "p_rho": 2e-06,
+                "p_mean": 1e-05
+              },
+              "Hardware_DAG": {
+                "p_rho": 2e-06,
+                "p_mean": 4.8e-05
+              },
+              "Haar_Expr": {
+                "p_rho": 2e-06,
+                "p_mean": 0.164957
+              },
+              "AFTP": {
+                "p_rho": 2e-06,
+                "p_mean": 1.9e-05
+              },
+              "PauliTrace_Noiseless": {
+                "p_rho": 2.7e-05,
+                "p_mean": 0.545876
+              },
+              "PauliTrace": {
+                "p_rho": 2e-06,
+                "p_mean": 0.956329
+              }
+            }
+          }
+        },
+        "direct_external_fit": {
+          "summary": {
+            "Random": {
+              "rho_mean": -0.0014,
+              "rho_std": 0.0694,
+              "mean_sk": 6.8956,
+              "std_sk": 0.3745,
+              "best_sk": 8.8023
+            },
+            "ESP_ALAP": {
+              "rho_mean": 0.0024,
+              "rho_std": 0.0912,
+              "mean_sk": 6.7503,
+              "std_sk": 0.6431,
+              "best_sk": 8.7326
+            },
+            "Depth": {
+              "rho_mean": 0.2645,
+              "rho_std": 0.0607,
+              "mean_sk": 7.3166,
+              "std_sk": 0.1816,
+              "best_sk": 8.7847
+            },
+            "Gate_Counts": {
+              "rho_mean": 0.6972,
+              "rho_std": 0.0355,
+              "mean_sk": 8.1946,
+              "std_sk": 0.1754,
+              "best_sk": 9.2987
+            },
+            "N_depth": {
+              "rho_mean": 0.4803,
+              "rho_std": 0.0535,
+              "mean_sk": 7.7265,
+              "std_sk": 0.2851,
+              "best_sk": 9.0693
+            },
+            "Graph-Measure": {
+              "rho_mean": 0.6294,
+              "rho_std": 0.07,
+              "mean_sk": 8.2008,
+              "std_sk": 0.2453,
+              "best_sk": 9.3116
+            },
+            "Hardware_DAG": {
+              "rho_mean": 0.688,
+              "rho_std": 0.0408,
+              "mean_sk": 8.2112,
+              "std_sk": 0.2211,
+              "best_sk": 9.3696
+            },
+            "Haar_Expr": {
+              "rho_mean": 0.6951,
+              "rho_std": 0.0355,
+              "mean_sk": 8.4302,
+              "std_sk": 0.1269,
+              "best_sk": 9.4559
+            },
+            "AFTP": {
+              "rho_mean": 0.7409,
+              "rho_std": 0.0317,
+              "mean_sk": 8.077,
+              "std_sk": 0.212,
+              "best_sk": 9.3241
+            },
+            "PauliTrace_Noiseless": {
+              "rho_mean": 0.7657,
+              "rho_std": 0.0283,
+              "mean_sk": 8.5365,
+              "std_sk": 0.2006,
+              "best_sk": 9.4093
+            },
+            "PauliTrace": {
+              "rho_mean": 0.7591,
+              "rho_std": 0.0323,
+              "mean_sk": 8.5206,
+              "std_sk": 0.1757,
+              "best_sk": 9.4625
+            },
+            "AFTP-QAS+PauliTrace": {
+              "rho_mean": 0.8111,
+              "rho_std": 0.028,
+              "mean_sk": 8.5302,
+              "std_sk": 0.1641,
+              "best_sk": 9.3906
+            }
+          },
+          "pvals": {
+            "PauliTrace": {
+              "Random": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "Gate_Counts": {
+                "p_rho": 1.3e-05,
+                "p_mean": 2e-06
+              },
+              "Graph-Measure": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "Hardware_DAG": {
+                "p_rho": 6e-06,
+                "p_mean": 1e-05
+              },
+              "Haar_Expr": {
+                "p_rho": 4e-06,
+                "p_mean": 0.029575
+              },
+              "AFTP": {
+                "p_rho": 0.048441,
+                "p_mean": 2e-06
+              },
+              "PauliTrace_Noiseless": {
+                "p_rho": 0.08255,
+                "p_mean": 0.111928
+              }
+            },
+            "AFTP-QAS+PauliTrace": {
+              "Random": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "Gate_Counts": {
+                "p_rho": 2e-06,
+                "p_mean": 1e-05
+              },
+              "Graph-Measure": {
+                "p_rho": 2e-06,
+                "p_mean": 4.8e-05
+              },
+              "Hardware_DAG": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "Haar_Expr": {
+                "p_rho": 2e-06,
+                "p_mean": 0.039989
+              },
+              "AFTP": {
+                "p_rho": 2e-06,
+                "p_mean": 1e-05
+              },
+              "PauliTrace_Noiseless": {
+                "p_rho": 6.3e-05,
+                "p_mean": 0.728506
+              },
+              "PauliTrace": {
+                "p_rho": 2e-06,
+                "p_mean": 0.898317
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "eagle_1d_heis": {
+    "nominal_backend": "fake_brisbane",
+    "transfer_backend": "fake_kyiv",
+    "part_a_exact_aer": {
+      "n_circuits": 60,
+      "total_swaps": 0,
+      "native_gpu_vs_aer_mae": 1.7170060941777236e-05,
+      "native_gpu_vs_aer_max": 6.161937660387196e-05,
+      "native_gpu_vs_aer_rho": 1.0,
+      "static_vs_aer_mae": 0.11179907525381352,
+      "static_vs_aer_rho": 0.9982772992497918,
+      "wilcoxon_p": 1.6295557943119345e-11
+    },
+    "part_b_cross_snapshot": {
+      "n_circuits": 200,
+      "mean_shift": 0.0039,
+      "label_rank_rho": 0.9946,
+      "prescreening": {
+        "zero_shot_transfer": {
+          "summary": {
+            "Random": {
+              "rho_mean": -0.0022,
+              "rho_std": 0.0744,
+              "mean_sk": 7.0294,
+              "std_sk": 0.5041,
+              "best_sk": 9.4632
+            },
+            "ESP_ALAP": {
+              "rho_mean": 0.3713,
+              "rho_std": 0.0655,
+              "mean_sk": 8.2276,
+              "std_sk": 0.2767,
+              "best_sk": 9.4616
+            },
+            "Depth": {
+              "rho_mean": -0.0093,
+              "rho_std": 0.1417,
+              "mean_sk": 6.9388,
+              "std_sk": 0.4629,
+              "best_sk": 9.2743
+            },
+            "Gate_Counts": {
+              "rho_mean": 0.6861,
+              "rho_std": 0.0415,
+              "mean_sk": 8.7206,
+              "std_sk": 0.3227,
+              "best_sk": 10.234
+            },
+            "N_depth": {
+              "rho_mean": 0.4205,
+              "rho_std": 0.0587,
+              "mean_sk": 8.163,
+              "std_sk": 0.3162,
+              "best_sk": 9.7884
+            },
+            "Graph-Measure": {
+              "rho_mean": 0.6519,
+              "rho_std": 0.0581,
+              "mean_sk": 8.6012,
+              "std_sk": 0.2441,
+              "best_sk": 10.4565
+            },
+            "Hardware_DAG": {
+              "rho_mean": 0.6958,
+              "rho_std": 0.0409,
+              "mean_sk": 8.6634,
+              "std_sk": 0.2022,
+              "best_sk": 10.0997
+            },
+            "Haar_Expr": {
+              "rho_mean": 0.4782,
+              "rho_std": 0.054,
+              "mean_sk": 8.1259,
+              "std_sk": 0.304,
+              "best_sk": 9.6517
+            },
+            "AFTP": {
+              "rho_mean": 0.7905,
+              "rho_std": 0.0241,
+              "mean_sk": 9.1742,
+              "std_sk": 0.2524,
+              "best_sk": 10.4457
+            },
+            "PauliTrace_Noiseless": {
+              "rho_mean": 0.8141,
+              "rho_std": 0.0247,
+              "mean_sk": 9.3487,
+              "std_sk": 0.2508,
+              "best_sk": 10.6643
+            },
+            "PauliTrace": {
+              "rho_mean": 0.8142,
+              "rho_std": 0.0212,
+              "mean_sk": 9.3679,
+              "std_sk": 0.2204,
+              "best_sk": 10.6643
+            },
+            "AFTP-QAS+PauliTrace": {
+              "rho_mean": 0.8332,
+              "rho_std": 0.0183,
+              "mean_sk": 9.3419,
+              "std_sk": 0.2391,
+              "best_sk": 10.6374
+            }
+          },
+          "pvals": {
+            "PauliTrace": {
+              "Random": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "Gate_Counts": {
+                "p_rho": 2e-06,
+                "p_mean": 4e-06
+              },
+              "Graph-Measure": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "Hardware_DAG": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "Haar_Expr": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "AFTP": {
+                "p_rho": 0.00021,
+                "p_mean": 0.000586
+              },
+              "PauliTrace_Noiseless": {
+                "p_rho": 0.105398,
+                "p_mean": 0.307635
+              }
+            },
+            "AFTP-QAS+PauliTrace": {
+              "Random": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "Gate_Counts": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "Graph-Measure": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "Hardware_DAG": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "Haar_Expr": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "AFTP": {
+                "p_rho": 6e-06,
+                "p_mean": 0.003153
+              },
+              "PauliTrace_Noiseless": {
+                "p_rho": 0.002712,
+                "p_mean": 0.674223
+              },
+              "PauliTrace": {
+                "p_rho": 0.000483,
+                "p_mean": 0.388376
+              }
+            }
+          }
+        },
+        "direct_external_fit": {
+          "summary": {
+            "Random": {
+              "rho_mean": -0.0022,
+              "rho_std": 0.0744,
+              "mean_sk": 7.0294,
+              "std_sk": 0.5041,
+              "best_sk": 9.4632
+            },
+            "ESP_ALAP": {
+              "rho_mean": 0.3713,
+              "rho_std": 0.0655,
+              "mean_sk": 8.2276,
+              "std_sk": 0.2767,
+              "best_sk": 9.4616
+            },
+            "Depth": {
+              "rho_mean": 0.0401,
+              "rho_std": 0.136,
+              "mean_sk": 6.9376,
+              "std_sk": 0.4865,
+              "best_sk": 9.3047
+            },
+            "Gate_Counts": {
+              "rho_mean": 0.6876,
+              "rho_std": 0.0426,
+              "mean_sk": 8.7256,
+              "std_sk": 0.3304,
+              "best_sk": 10.2206
+            },
+            "N_depth": {
+              "rho_mean": 0.4228,
+              "rho_std": 0.0663,
+              "mean_sk": 8.2615,
+              "std_sk": 0.2927,
+              "best_sk": 9.8226
+            },
+            "Graph-Measure": {
+              "rho_mean": 0.6634,
+              "rho_std": 0.0544,
+              "mean_sk": 8.6225,
+              "std_sk": 0.2459,
+              "best_sk": 10.3888
+            },
+            "Hardware_DAG": {
+              "rho_mean": 0.7029,
+              "rho_std": 0.0442,
+              "mean_sk": 8.7398,
+              "std_sk": 0.1679,
+              "best_sk": 10.1722
+            },
+            "Haar_Expr": {
+              "rho_mean": 0.4782,
+              "rho_std": 0.054,
+              "mean_sk": 8.1259,
+              "std_sk": 0.304,
+              "best_sk": 9.6517
+            },
+            "AFTP": {
+              "rho_mean": 0.7922,
+              "rho_std": 0.0288,
+              "mean_sk": 9.2053,
+              "std_sk": 0.2265,
+              "best_sk": 10.4845
+            },
+            "PauliTrace_Noiseless": {
+              "rho_mean": 0.8127,
+              "rho_std": 0.0251,
+              "mean_sk": 9.3898,
+              "std_sk": 0.2238,
+              "best_sk": 10.6643
+            },
+            "PauliTrace": {
+              "rho_mean": 0.8131,
+              "rho_std": 0.0224,
+              "mean_sk": 9.3911,
+              "std_sk": 0.2216,
+              "best_sk": 10.6643
+            },
+            "AFTP-QAS+PauliTrace": {
+              "rho_mean": 0.835,
+              "rho_std": 0.0166,
+              "mean_sk": 9.3359,
+              "std_sk": 0.2091,
+              "best_sk": 10.6643
+            }
+          },
+          "pvals": {
+            "PauliTrace": {
+              "Random": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "Gate_Counts": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "Graph-Measure": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "Hardware_DAG": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "Haar_Expr": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "AFTP": {
+                "p_rho": 0.000261,
+                "p_mean": 0.003153
+              },
+              "PauliTrace_Noiseless": {
+                "p_rho": 0.277355,
+                "p_mean": 0.204446
+              }
+            },
+            "AFTP-QAS+PauliTrace": {
+              "Random": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "Gate_Counts": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "Graph-Measure": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "Hardware_DAG": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "Haar_Expr": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "AFTP": {
+                "p_rho": 2e-06,
+                "p_mean": 0.007296
+              },
+              "PauliTrace_Noiseless": {
+                "p_rho": 1e-05,
+                "p_mean": 0.058258
+              },
+              "PauliTrace": {
+                "p_rho": 4e-06,
+                "p_mean": 0.053169
+              }
+            }
+          }
+        }
+      }
+    },
+    "part_c_crosstalk_coherent": {
+      "n_circuits": 200,
+      "crosstalk_hz": 40000.0,
+      "parallel_xtalk_hz": 100000.0,
+      "overrot_1q_rad": 0.005,
+      "overrot_2q_rad": 0.02,
+      "mean_shift": -0.8784,
+      "label_rank_rho": 0.8838,
+      "prescreening": {
+        "zero_shot_transfer": {
+          "summary": {
+            "Random": {
+              "rho_mean": 0.0013,
+              "rho_std": 0.0738,
+              "mean_sk": 6.128,
+              "std_sk": 0.4558,
+              "best_sk": 8.6475
+            },
+            "ESP_ALAP": {
+              "rho_mean": 0.5272,
+              "rho_std": 0.0545,
+              "mean_sk": 7.6344,
+              "std_sk": 0.254,
+              "best_sk": 9.2168
+            },
+            "Depth": {
+              "rho_mean": 0.0513,
+              "rho_std": 0.2953,
+              "mean_sk": 6.3193,
+              "std_sk": 0.5499,
+              "best_sk": 8.9414
+            },
+            "Gate_Counts": {
+              "rho_mean": 0.6474,
+              "rho_std": 0.0417,
+              "mean_sk": 7.7977,
+              "std_sk": 0.3633,
+              "best_sk": 9.1791
+            },
+            "N_depth": {
+              "rho_mean": 0.5388,
+              "rho_std": 0.0606,
+              "mean_sk": 7.4056,
+              "std_sk": 0.3313,
+              "best_sk": 8.8875
+            },
+            "Graph-Measure": {
+              "rho_mean": 0.596,
+              "rho_std": 0.0682,
+              "mean_sk": 7.4137,
+              "std_sk": 0.3268,
+              "best_sk": 8.9542
+            },
+            "Hardware_DAG": {
+              "rho_mean": 0.6438,
+              "rho_std": 0.051,
+              "mean_sk": 7.582,
+              "std_sk": 0.4343,
+              "best_sk": 8.989
+            },
+            "Haar_Expr": {
+              "rho_mean": 0.3231,
+              "rho_std": 0.0563,
+              "mean_sk": 6.4521,
+              "std_sk": 0.3652,
+              "best_sk": 8.886
+            },
+            "AFTP": {
+              "rho_mean": 0.7188,
+              "rho_std": 0.0379,
+              "mean_sk": 7.9737,
+              "std_sk": 0.2941,
+              "best_sk": 9.2651
+            },
+            "PauliTrace_Noiseless": {
+              "rho_mean": 0.7423,
+              "rho_std": 0.0246,
+              "mean_sk": 8.3305,
+              "std_sk": 0.2196,
+              "best_sk": 9.2756
+            },
+            "PauliTrace": {
+              "rho_mean": 0.7517,
+              "rho_std": 0.0271,
+              "mean_sk": 8.3967,
+              "std_sk": 0.1652,
+              "best_sk": 9.2756
+            },
+            "AFTP-QAS+PauliTrace": {
+              "rho_mean": 0.766,
+              "rho_std": 0.0337,
+              "mean_sk": 8.3608,
+              "std_sk": 0.2484,
+              "best_sk": 9.2754
+            }
+          },
+          "pvals": {
+            "PauliTrace": {
+              "Random": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "Gate_Counts": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "Graph-Measure": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "Hardware_DAG": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "Haar_Expr": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "AFTP": {
+                "p_rho": 0.000261,
+                "p_mean": 0.000105
+              },
+              "PauliTrace_Noiseless": {
+                "p_rho": 0.00169,
+                "p_mean": 0.027613
+              }
+            },
+            "AFTP-QAS+PauliTrace": {
+              "Random": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "Gate_Counts": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "Graph-Measure": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "Hardware_DAG": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "Haar_Expr": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "AFTP": {
+                "p_rho": 1.9e-05,
+                "p_mean": 4.8e-05
+              },
+              "PauliTrace_Noiseless": {
+                "p_rho": 0.000395,
+                "p_mean": 0.261099
+              },
+              "PauliTrace": {
+                "p_rho": 0.011236,
+                "p_mean": 0.452375
+              }
+            }
+          }
+        },
+        "direct_external_fit": {
+          "summary": {
+            "Random": {
+              "rho_mean": 0.0013,
+              "rho_std": 0.0738,
+              "mean_sk": 6.128,
+              "std_sk": 0.4558,
+              "best_sk": 8.6475
+            },
+            "ESP_ALAP": {
+              "rho_mean": 0.5272,
+              "rho_std": 0.0545,
+              "mean_sk": 7.6344,
+              "std_sk": 0.254,
+              "best_sk": 9.2168
+            },
+            "Depth": {
+              "rho_mean": 0.2858,
+              "rho_std": 0.0633,
+              "mean_sk": 6.6165,
+              "std_sk": 0.4831,
+              "best_sk": 9.1329
+            },
+            "Gate_Counts": {
+              "rho_mean": 0.694,
+              "rho_std": 0.0397,
+              "mean_sk": 7.9705,
+              "std_sk": 0.2186,
+              "best_sk": 9.2174
+            },
+            "N_depth": {
+              "rho_mean": 0.5765,
+              "rho_std": 0.0491,
+              "mean_sk": 7.572,
+              "std_sk": 0.2198,
+              "best_sk": 9.118
+            },
+            "Graph-Measure": {
+              "rho_mean": 0.6691,
+              "rho_std": 0.0552,
+              "mean_sk": 7.6273,
+              "std_sk": 0.306,
+              "best_sk": 9.1282
+            },
+            "Hardware_DAG": {
+              "rho_mean": 0.6913,
+              "rho_std": 0.038,
+              "mean_sk": 7.9334,
+              "std_sk": 0.1877,
+              "best_sk": 9.0748
+            },
+            "Haar_Expr": {
+              "rho_mean": 0.3231,
+              "rho_std": 0.0563,
+              "mean_sk": 6.4521,
+              "std_sk": 0.3652,
+              "best_sk": 8.886
+            },
+            "AFTP": {
+              "rho_mean": 0.7807,
+              "rho_std": 0.0244,
+              "mean_sk": 8.3111,
+              "std_sk": 0.1988,
+              "best_sk": 9.239
+            },
+            "PauliTrace_Noiseless": {
+              "rho_mean": 0.7686,
+              "rho_std": 0.0303,
+              "mean_sk": 8.4235,
+              "std_sk": 0.1878,
+              "best_sk": 9.2731
+            },
+            "PauliTrace": {
+              "rho_mean": 0.7851,
+              "rho_std": 0.03,
+              "mean_sk": 8.4109,
+              "std_sk": 0.148,
+              "best_sk": 9.2756
+            },
+            "AFTP-QAS+PauliTrace": {
+              "rho_mean": 0.8063,
+              "rho_std": 0.0221,
+              "mean_sk": 8.3964,
+              "std_sk": 0.168,
+              "best_sk": 9.2475
+            }
+          },
+          "pvals": {
+            "PauliTrace": {
+              "Random": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "Gate_Counts": {
+                "p_rho": 2e-06,
+                "p_mean": 4e-06
+              },
+              "Graph-Measure": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "Hardware_DAG": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "Haar_Expr": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "AFTP": {
+                "p_rho": 0.368277,
+                "p_mean": 0.058258
+              },
+              "PauliTrace_Noiseless": {
+                "p_rho": 6e-06,
+                "p_mean": 0.75828
+              }
+            },
+            "AFTP-QAS+PauliTrace": {
+              "Random": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "Gate_Counts": {
+                "p_rho": 2e-06,
+                "p_mean": 4e-06
+              },
+              "Graph-Measure": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "Hardware_DAG": {
+                "p_rho": 2e-06,
+                "p_mean": 4e-06
+              },
+              "Haar_Expr": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "AFTP": {
+                "p_rho": 6e-06,
+                "p_mean": 0.113987
+              },
+              "PauliTrace_Noiseless": {
+                "p_rho": 2e-06,
+                "p_mean": 0.368277
+              },
+              "PauliTrace": {
+                "p_rho": 2.7e-05,
+                "p_mean": 0.728506
+              }
+            }
+          }
+        }
+      }
+    },
+    "part_d_combined_xfer_plus_crosstalk": {
+      "n_circuits": 200,
+      "mean_shift": -1.1527,
+      "label_rank_rho": 0.8582,
+      "prescreening": {
+        "zero_shot_transfer": {
+          "summary": {
+            "Random": {
+              "rho_mean": 0.0004,
+              "rho_std": 0.0663,
+              "mean_sk": 5.8706,
+              "std_sk": 0.4502,
+              "best_sk": 8.6698
+            },
+            "ESP_ALAP": {
+              "rho_mean": 0.6003,
+              "rho_std": 0.0457,
+              "mean_sk": 7.7247,
+              "std_sk": 0.3029,
+              "best_sk": 9.2998
+            },
+            "Depth": {
+              "rho_mean": 0.0757,
+              "rho_std": 0.3563,
+              "mean_sk": 6.0921,
+              "std_sk": 0.7464,
+              "best_sk": 8.3182
+            },
+            "Gate_Counts": {
+              "rho_mean": 0.6731,
+              "rho_std": 0.0475,
+              "mean_sk": 7.898,
+              "std_sk": 0.3945,
+              "best_sk": 9.5163
+            },
+            "N_depth": {
+              "rho_mean": 0.597,
+              "rho_std": 0.0638,
+              "mean_sk": 7.4883,
+              "std_sk": 0.3736,
+              "best_sk": 9.1584
+            },
+            "Graph-Measure": {
+              "rho_mean": 0.6093,
+              "rho_std": 0.0725,
+              "mean_sk": 7.5389,
+              "std_sk": 0.4866,
+              "best_sk": 9.4893
+            },
+            "Hardware_DAG": {
+              "rho_mean": 0.6667,
+              "rho_std": 0.0586,
+              "mean_sk": 7.7208,
+              "std_sk": 0.5507,
+              "best_sk": 9.4189
+            },
+            "Haar_Expr": {
+              "rho_mean": 0.3106,
+              "rho_std": 0.0466,
+              "mean_sk": 6.2915,
+              "std_sk": 0.3637,
+              "best_sk": 7.8609
+            },
+            "AFTP": {
+              "rho_mean": 0.7194,
+              "rho_std": 0.0439,
+              "mean_sk": 8.1163,
+              "std_sk": 0.2726,
+              "best_sk": 9.5082
+            },
+            "PauliTrace_Noiseless": {
+              "rho_mean": 0.7305,
+              "rho_std": 0.0366,
+              "mean_sk": 8.3359,
+              "std_sk": 0.2802,
+              "best_sk": 9.5163
+            },
+            "PauliTrace": {
+              "rho_mean": 0.7394,
+              "rho_std": 0.0356,
+              "mean_sk": 8.4476,
+              "std_sk": 0.2133,
+              "best_sk": 9.5163
+            },
+            "AFTP-QAS+PauliTrace": {
+              "rho_mean": 0.753,
+              "rho_std": 0.0462,
+              "mean_sk": 8.4371,
+              "std_sk": 0.3032,
+              "best_sk": 9.5377
+            }
+          },
+          "pvals": {
+            "PauliTrace": {
+              "Random": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "Gate_Counts": {
+                "p_rho": 1.9e-05,
+                "p_mean": 6e-06
+              },
+              "Graph-Measure": {
+                "p_rho": 2e-06,
+                "p_mean": 4e-06
+              },
+              "Hardware_DAG": {
+                "p_rho": 4e-06,
+                "p_mean": 2e-06
+              },
+              "Haar_Expr": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "AFTP": {
+                "p_rho": 0.039989,
+                "p_mean": 0.000395
+              },
+              "PauliTrace_Noiseless": {
+                "p_rho": 0.009436,
+                "p_mean": 0.022857
+              }
+            },
+            "AFTP-QAS+PauliTrace": {
+              "Random": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "Gate_Counts": {
+                "p_rho": 6.3e-05,
+                "p_mean": 6.3e-05
+              },
+              "Graph-Measure": {
+                "p_rho": 1e-05,
+                "p_mean": 1e-05
+              },
+              "Hardware_DAG": {
+                "p_rho": 6.3e-05,
+                "p_mean": 1.3e-05
+              },
+              "Haar_Expr": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "AFTP": {
+                "p_rho": 0.000395,
+                "p_mean": 0.000322
+              },
+              "PauliTrace_Noiseless": {
+                "p_rho": 0.001986,
+                "p_mean": 0.008308
+              },
+              "PauliTrace": {
+                "p_rho": 0.013617,
+                "p_mean": 0.956329
+              }
+            }
+          }
+        },
+        "direct_external_fit": {
+          "summary": {
+            "Random": {
+              "rho_mean": 0.0004,
+              "rho_std": 0.0663,
+              "mean_sk": 5.8706,
+              "std_sk": 0.4502,
+              "best_sk": 8.6698
+            },
+            "ESP_ALAP": {
+              "rho_mean": 0.6003,
+              "rho_std": 0.0457,
+              "mean_sk": 7.7247,
+              "std_sk": 0.3029,
+              "best_sk": 9.2998
+            },
+            "Depth": {
+              "rho_mean": 0.3513,
+              "rho_std": 0.0553,
+              "mean_sk": 6.623,
+              "std_sk": 0.4817,
+              "best_sk": 8.7124
+            },
+            "Gate_Counts": {
+              "rho_mean": 0.7542,
+              "rho_std": 0.0344,
+              "mean_sk": 8.2889,
+              "std_sk": 0.2635,
+              "best_sk": 9.501
+            },
+            "N_depth": {
+              "rho_mean": 0.6521,
+              "rho_std": 0.0412,
+              "mean_sk": 7.8599,
+              "std_sk": 0.2567,
+              "best_sk": 9.4187
+            },
+            "Graph-Measure": {
+              "rho_mean": 0.7195,
+              "rho_std": 0.0454,
+              "mean_sk": 7.9803,
+              "std_sk": 0.2804,
+              "best_sk": 9.501
+            },
+            "Hardware_DAG": {
+              "rho_mean": 0.7485,
+              "rho_std": 0.0342,
+              "mean_sk": 8.2407,
+              "std_sk": 0.2388,
+              "best_sk": 9.5165
+            },
+            "Haar_Expr": {
+              "rho_mean": 0.3106,
+              "rho_std": 0.0466,
+              "mean_sk": 6.2915,
+              "std_sk": 0.3637,
+              "best_sk": 7.8609
+            },
+            "AFTP": {
+              "rho_mean": 0.8114,
+              "rho_std": 0.0223,
+              "mean_sk": 8.4993,
+              "std_sk": 0.2298,
+              "best_sk": 9.5163
+            },
+            "PauliTrace_Noiseless": {
+              "rho_mean": 0.7665,
+              "rho_std": 0.0354,
+              "mean_sk": 8.5299,
+              "std_sk": 0.2261,
+              "best_sk": 9.5377
+            },
+            "PauliTrace": {
+              "rho_mean": 0.7888,
+              "rho_std": 0.0303,
+              "mean_sk": 8.5796,
+              "std_sk": 0.1936,
+              "best_sk": 9.5377
+            },
+            "AFTP-QAS+PauliTrace": {
+              "rho_mean": 0.825,
+              "rho_std": 0.0229,
+              "mean_sk": 8.6433,
+              "std_sk": 0.1546,
+              "best_sk": 9.5377
+            }
+          },
+          "pvals": {
+            "PauliTrace": {
+              "Random": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "Gate_Counts": {
+                "p_rho": 1.3e-05,
+                "p_mean": 0.000322
+              },
+              "Graph-Measure": {
+                "p_rho": 8.8e-05,
+                "p_mean": 1e-05
+              },
+              "Hardware_DAG": {
+                "p_rho": 4e-06,
+                "p_mean": 1.9e-05
+              },
+              "Haar_Expr": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "AFTP": {
+                "p_rho": 0.000449,
+                "p_mean": 0.089695
+              },
+              "PauliTrace_Noiseless": {
+                "p_rho": 1e-05,
+                "p_mean": 0.286692
+              }
+            },
+            "AFTP-QAS+PauliTrace": {
+              "Random": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "Gate_Counts": {
+                "p_rho": 2e-06,
+                "p_mean": 1e-05
+              },
+              "Graph-Measure": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "Hardware_DAG": {
+                "p_rho": 2e-06,
+                "p_mean": 4e-06
+              },
+              "Haar_Expr": {
+                "p_rho": 2e-06,
+                "p_mean": 2e-06
+              },
+              "AFTP": {
+                "p_rho": 0.001432,
+                "p_mean": 0.00021
+              },
+              "PauliTrace_Noiseless": {
+                "p_rho": 2e-06,
+                "p_mean": 0.023951
+              },
+              "PauliTrace": {
+                "p_rho": 4e-06,
+                "p_mean": 0.113987
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
