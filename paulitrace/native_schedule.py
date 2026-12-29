@@ -1,6 +1,6 @@
 """
 Superconducting native pulse scheduling, thermal/RB calibration conversion,
-and linear-time classical circuit baselines (Hardware DAG and Graph-Measure).
+and linear-time classical circuit baselines (Calibrated DAG and Graph-Measure).
 
 Pure Python + NumPy + NetworkX implementation (no PyTorch dependency).
 """
@@ -203,12 +203,12 @@ def analyze_native_timing(decisions, n_qubits: int, t_1q, t_2q, mode: str = "ALA
 
 
 # =============================================================================
-# 3. Classical Baseline Extractors (Hardware DAG 8D & Graph-Measure 9D)
+# 3. Classical Baseline Extractors (Calibrated DAG 8D & Graph-Measure 9D)
 # =============================================================================
 
 def extract_hardware_dag_descriptors(decisions, n_qubits: int, coupling_edges, noise_param: dict):
     """
-    Extract the 8-dimensional Hardware DAG baseline descriptors (plus auxiliary
+    Extract the 8-dimensional Calibrated DAG baseline descriptors (plus auxiliary
     depth, width, ALAP ESP, and wire-sensitive Weisfeiler-Lehman hash):
       Structure (5d): M_param, N_ent, R_red, L_mean, JSD_hw
       Calibration (3d): C_gate, L_idle, tau_rel

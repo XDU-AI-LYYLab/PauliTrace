@@ -1,6 +1,6 @@
 """
 PauliTrace: Hamiltonian- and Hardware-Aware Backward Pauli Propagation
-for Quantum Architecture Search.
+for Quantum Architecture Prescreening.
 """
 
 from paulitrace.hamiltonians import (

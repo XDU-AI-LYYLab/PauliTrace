@@ -1,8 +1,8 @@
-# PauliTrace: Hamiltonian- and Hardware-Aware Backward Pauli Propagation for Quantum Architecture Search
+# PauliTrace: Hamiltonian- and Hardware-Aware Backward Pauli Propagation for Quantum Architecture Prescreening
 
 Official code and benchmark data release accompanying the manuscript:
 
-> **PauliTrace: Hamiltonian- and Hardware-Aware Backward Pauli Propagation for Quantum Architecture Search**
+> **Hamiltonian- and Hardware-Aware Backward Pauli Propagation for Quantum Architecture Prescreening**
 
 PauliTrace computes analytical second-moment backward Pauli propagation in the Heisenberg picture from a sparse target Hamiltonian $H = \sum_m c_m P_m$ through a hardware-native superconducting circuit and its calibrated as-late-as-possible (ALAP) pulse schedule. A single polynomial-time $O(L K_{\text{beam}})$ CPU pass (with zero $O(2^n)$ statevector simulation) extracts five scale-invariant physical descriptors:
 
@@ -22,7 +22,7 @@ paulitrace_release/
 │   ├── __init__.py
 │   ├── extractor.py                   # Core PauliTrace backward propagator & 5D descriptors
 │   ├── hamiltonians.py                # Sparse Pauli Hamiltonians (Heisenberg, TFIM, random control)
-│   ├── native_schedule.py             # Superconducting native timing, ALAP scheduling, Hardware DAG & Graph-Measure
+│   ├── native_schedule.py             # Superconducting native timing, ALAP scheduling, Calibrated DAG & Graph-Measure
 │   ├── evaluation.py                  # Default MLP, 5 regressors, Nadeau-Bengio p_NB, paired bootstrap CIs
 │   ├── simulators.py                  # Optional PyTorch density-matrix & matrix-free statevector VQE engines
 │   └── baihua_hardware.py             # Zero-SWAP Quafu Baihua native CZ compiler & SPAM readout decoder

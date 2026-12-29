@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
 Generate Publication-Grade Figures (Figs. 2-4) for the Physical Review Applied Manuscript:
-  "PauliTrace: Hamiltonian- and Hardware-Aware Backward Pauli Propagation
-   for Quantum Architecture Search"
+  "Hamiltonian- and Hardware-Aware Backward Pauli Propagation
+   for Quantum Architecture Prescreening"
 
 Reads directly from sanitized result summaries in data/results/:
   - benchmarks_8q_summary.json
@@ -43,7 +43,7 @@ INK = "#1E293B"
 STEEL = "#1F4E79"       # Primary accent (PauliTrace)
 TEAL = "#2B6E6E"        # Secondary accent (Plug-in / TFIM / fixed-L)
 BRICK = "#A64438"       # Muted rust (Eagle / warning / GPU SV wall)
-OCHRE = "#9C7133"       # Muted ochre (Hardware DAG / HVA)
+OCHRE = "#9C7133"       # Muted ochre (Calibrated DAG / HVA)
 PLUM = "#665685"        # Muted slate-plum (AFTP-QAS / 2x4 grid)
 SLATE = "#475569"       # Neutral dark gray
 GRAY = "#64748B"        # Neutral mid gray
@@ -166,7 +166,7 @@ def make_fig2_main_benchmarks():
         ("Haar_Expr", "Haar expr.", BRICK, "^", (7, -3), False),
         ("Graph-Measure", "Graph-Measure", SLATE, "s", (-78, -18), True),
         ("Gate_Counts", "Gate counts", GRAY, "^", (-72, 10), True),
-        ("Hardware_DAG", "Hardware DAG", OCHRE, "^", (-10, -25), True),
+        ("Hardware_DAG", "Calibrated DAG", OCHRE, "^", (-10, -25), True),
         ("AFTP-QAS", "AFTP-QAS", PLUM, "D", (-68, 12), True),
         ("PauliTrace_Noiseless", "PauliTrace (nl.)", "#5B84B1", "o", (-86, 1), True),
         ("PauliTrace", "PauliTrace", STEEL, "o", (-74, 15), True),
@@ -212,7 +212,7 @@ def make_fig2_main_benchmarks():
     rows = [
         ("Graph-Measure", "Graph-Measure"),
         ("Gate_Counts", "Gate counts"),
-        ("Hardware_DAG", "Hardware DAG"),
+        ("Hardware_DAG", "Calibrated DAG"),
         ("AFTP-QAS", "AFTP-QAS"),
         ("PauliTrace_Noiseless", "PauliTrace (nl.)"),
         ("PauliTrace", "PauliTrace"),
@@ -301,7 +301,7 @@ def make_fig3_noise_scaling_ansatz():
     vals_pti = [get_m(k, "PauliTrace_Noiseless") for k, _ in chains]
     vals_pt = [get_m(k, "PauliTrace") for k, _ in chains]
 
-    ax.bar(x - 1.5 * w, vals_dag, width=w, color="#CBD5E1", edgecolor=SLATE, lw=0.65, label="Hardware DAG", zorder=3)
+    ax.bar(x - 1.5 * w, vals_dag, width=w, color="#CBD5E1", edgecolor=SLATE, lw=0.65, label="Calibrated DAG", zorder=3)
     ax.bar(x - 0.5 * w, vals_aftp, width=w, color=PLUM, edgecolor=INK, lw=0.55, alpha=0.88, label="AFTP-QAS", zorder=3)
     ax.bar(x + 0.5 * w, vals_pti, width=w, color="#8FB0CE", edgecolor=STEEL, lw=0.65, label="PauliTrace (noiseless)", zorder=3)
     ax.bar(x + 1.5 * w, vals_pt, width=w, color=STEEL, edgecolor=INK, lw=0.65, label="PauliTrace (calibrated)", zorder=3)
